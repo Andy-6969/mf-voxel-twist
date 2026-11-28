@@ -3,14 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pocket Quarry</title>
+<title>LOADSTONE — a voxel sandbox where every block carries the weight above it</title>
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #11141b; }
-  #game { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; touch-action: none; }
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #07040f; }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #171129 0%, #07040f 70%); }
+  #game { width: 100%; height: 100%; object-fit: contain; display: block; touch-action: none; cursor: crosshair; }
+  noscript { color: #f4ecdd; font: 16px system-ui, sans-serif; }
 </style>
 </head>
 <body>
-<canvas id="game" aria-label="Pocket Quarry: dig through the block ground, place blocks and bring up six gems"></canvas>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="LOADSTONE: mine blocks out of a floating island, build towers that carry their own weight, and carry five keelstones home to the anchor"></canvas>
+  <noscript>LOADSTONE needs JavaScript to build its world.</noscript>
+</div>
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>

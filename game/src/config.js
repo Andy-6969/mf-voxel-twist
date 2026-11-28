@@ -1,43 +1,49 @@
-// Every tuning number of Pocket Quarry in one place: the world's size, the blocks, the player's
-// body and speed, and how far it reaches. Tiles are the unit of length; seconds the unit of time.
+// Every number LOADSTONE tunes with: the island's size, the player's body, how fast the gloam
+// climbs, what each score event pays. Tiles are the unit of length, seconds the unit of time.
 
 /** The fixed simulation step, in seconds. */
 export const STEP = 1 / 60;
-/** The drawing surface, in pixels; the canvas is scaled to the window. */
+/** The drawing surface in pixels; the canvas is scaled to the window. */
 export const VIEW = { width: 1280, height: 720 };
 /** One tile on screen, in pixels. */
-export const TILE = 32;
-/** The world, in tiles. */
-export const WORLD = { width: 72, height: 44, surface: 14 };
-/** How many gems a world hides, and how many lava pools lie at its bottom. */
-export const GEMS = 6;
-export const LAVA_POOLS = 4;
-/** Every this many seconds each loose block with air under it falls one tile: the twist. */
-export const FALL_EVERY = 0.12;
+export const TILE = 26;
 
-export const AIR = 0;
-export const GRASS = 1;
-export const DIRT = 2;
-export const STONE = 3;
-export const SAND = 4;
-export const GEM = 5;
-export const LAVA = 6;
-export const BEDROCK = 7;
+/** The world in tiles: the sky, the floating island's surface, and the ragged rootrock floor. */
+export const WORLD = { width: 88, height: 68, surface: 34, floor: 52 };
 
-/** Each block kind: its name, its flat colour, whether it is solid, and whether it falls when nothing holds it. */
-export const BLOCKS = [
-  { name: 'Air', color: null, solid: false, loose: false },
-  { name: 'Grass', color: '#4f9a3a', solid: true, loose: false },
-  { name: 'Dirt', color: '#8a5a36', solid: true, loose: false },
-  { name: 'Stone', color: '#7b7f87', solid: true, loose: false },
-  { name: 'Sand', color: '#d8c27a', solid: true, loose: true },
-  { name: 'Gem', color: '#43d1e0', solid: true, loose: false },
-  { name: 'Lava', color: '#e2541c', solid: false, loose: false },
-  { name: 'Bedrock', color: '#2c2d33', solid: true, loose: false },
-];
+/** The keelwright's body and how far the lantern reaches. */
+export const PLAYER = {
+  width: 0.82,
+  height: 1.78,
+  speed: 7.4,
+  jump: 13.6,
+  gravity: 40,
+  maxFall: 30,
+  reach: 5.4,
+  hearts: 3,
+  hurtCooldown: 1.2,
+};
 
-/** The blocks the player can place, in hotbar order (keys 1 to 3); grass digs out as dirt. */
-export const HOTBAR = [DIRT, SAND, STONE];
+/** The gloam: a tide of hungry dark climbing out of the void, one tile every nine seconds. */
+export const GLOAM = { startY: 50, riseEvery: 18, blocksPerRise: 1 };
 
-export const PLAYER = { width: 0.75, height: 1.7, speed: 6, jump: 11.5, gravity: 32, reach: 4.5 };
-export const BEST_KEY = 'pocket-quarry-best';
+/** Where the sky anchor stands on the island (the deposit point). */
+export const ANCHOR = { x: 13, y: 34, halfWidth: 2.2, height: 3.4 };
+
+/** What each event pays. */
+export const SCORE = {
+  placed: 25,
+  amber: 75,
+  keelstone: 200,
+  keelStep: 150,
+  height: 20,
+  collapse: 30,
+  girdersPerDelivery: 4,
+};
+
+/** Blocks the keelwright starts with, by block id: enough for one honest attempt at the first keelstone. */
+export const START_KIT = { slate: 14, timber: 6, girder: 1 };
+
+export const BEST_KEY = 'loadstone.best';
+export const TITLE = 'LOADSTONE';
+export const TAGLINE = '5 keelstones · 8 block kinds · 3 ways to lose';
